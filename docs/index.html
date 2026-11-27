@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Tie out an IOLTA or IOLA trust account in exact cents and flag negative matter balances and stale checks.">
+  <title>IOLTA/IOLA Three-Way Reconciliation</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <p class="eyebrow">Trust accounting</p>
+      <h1>Three-Way Trust Reconciliation</h1>
+      <p>Tie out the adjusted bank statement, trust checkbook, and client matter ledgers at the same cutoff.</p>
+    </div>
+  </header>
+  <main class="shell workspace">
+    <form id="calculator" aria-label="Trust account inputs" novalidate>
+      <noscript><p>Enable JavaScript to reconcile the balances.</p></noscript>
+      <div class="presets" aria-label="Example reconciliations">
+        <button type="button" data-case="exceptions">Tie with exceptions</button>
+        <button type="button" data-case="clean">Clean tie</button>
+        <button type="button" data-case="mismatch">One-cent mismatch</button>
+      </div>
+      <fieldset>
+        <legend>Statement and checkbook</legend>
+        <div class="fields">
+          <label>Statement date<input id="cutoff" type="date" required></label>
+          <label>Flag checks at this age (days)<input id="stale" inputmode="numeric" required></label>
+          <label>Bank statement balance ($)<input id="statement" inputmode="decimal" required></label>
+          <label>Trust checkbook balance ($)<input id="checkbook" inputmode="decimal" required></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Deposits in transit</legend>
+        <div id="deposits" class="rows"></div>
+        <button type="button" data-add="deposits">Add deposit</button>
+      </fieldset>
+      <fieldset>
+        <legend>Outstanding checks</legend>
+        <p class="help">Flagged checks still count in the bank adjustment.</p>
+        <div id="checks" class="rows"></div>
+        <button type="button" data-add="checks">Add check</button>
+      </fieldset>
+      <fieldset>
+        <legend>Client matter ledgers</legend>
+        <p class="help">Enter each matter's closing balance, including any negative balance.</p>
+        <div id="matters" class="rows"></div>
+        <button type="button" data-add="matters">Add matter</button>
+      </fieldset>
+      <button class="primary" type="submit">Reconcile balances</button>
+    </form>
+    <section class="results" aria-labelledby="results-title">
+      <h2 id="results-title">Reconciliation proof</h2>
+      <p id="status" role="status">Loading the example reconciliation.</p>
+      <div id="report" hidden>
+        <p class="eyebrow">Adjusted bank balance</p>
+        <p id="adjusted" class="hero-value"></p>
+        <dl id="totals" class="totals"></dl>
+        <h3>Exact differences</h3>
+        <dl id="proof" class="totals"></dl>
+        <ul id="issues" class="issues" hidden></ul>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">
+    <p>Companion tools</p>
+    <a href="https://trustrecon.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_4">Trust reconciliation</a>
+    <a href="https://statementpack.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_4">Statement packs</a>
+  </footer>
+  <template id="adjustment-template">
+    <div class="row">
+      <div class="fields">
+        <label>Reference ID<input name="id" required></label>
+        <label>Date<input name="date" type="date" required></label>
+        <label>Amount ($)<input name="amount" inputmode="decimal" required></label>
+      </div>
+      <button type="button" class="remove">Remove item</button>
+    </div>
+  </template>
+  <template id="matter-template">
+    <div class="row">
+      <div class="fields">
+        <label>Matter ID<input name="id" required></label>
+        <label>Closing balance ($)<input name="balance" inputmode="decimal" required></label>
+      </div>
+      <button type="button" class="remove">Remove matter</button>
+    </div>
+  </template>
+</body>
+</html>

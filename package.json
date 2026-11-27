@@ -1,0 +1,22 @@
+{
+  "name": "iolta-three-way-trust-recon",
+  "version": "1.0.0",
+  "description": "Exact-cent IOLTA/IOLA three-way reconciliation with negative matter and stale check flags.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shihaowei49-cloud/iolta-three-way-trust-recon.git"
+  },
+  "homepage": "https://shihaowei49-cloud.github.io/iolta-three-way-trust-recon/"
+}
